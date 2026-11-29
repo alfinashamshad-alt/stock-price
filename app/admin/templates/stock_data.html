@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockVision | Stock Data</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #001316;
+            color: white;
+            padding: 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background: #062326;
+            border: 1px solid #174448;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            color: #00e6a0;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        nav a:hover {
+            color: #00e6a0;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #00e6a0;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #a9c2c3;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: #062326;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #174448;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid #174448;
+        }
+
+        th {
+            color: #00e6a0;
+            background: #0b3033;
+        }
+
+        td {
+            color: #d8eeee;
+        }
+
+        tr:hover {
+            background: #103538;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #ffcc66;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #78999a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">StockVision</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/stocks/">Stock Data</a>
+            <a href="/prediction/">Prediction</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <section class="heading">
+        <h1>Stock Market Data</h1>
+        <p>View all stock records stored in the StockVision database.</p>
+    </section>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Date</th>
+                    <th>Open</th>
+                    <th>High</th>
+                    <th>Low</th>
+                    <th>Close</th>
+                    <th>Volume</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for stock in stocks %}
+                <tr>
+                    <td>{{ stock.company_name }}</td>
+                    <td>{{ stock.date|date:"d-m-Y" }}</td>
+                    <td>{{ stock.open_price }}</td>
+                    <td>{{ stock.high_price }}</td>
+                    <td>{{ stock.low_price }}</td>
+                    <td>{{ stock.close_price }}</td>
+                    <td>{{ stock.volume }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No stock records found. Add records through Admin.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        © 2026 StockVision | Stock Price Prediction
+    </footer>
+
+</body>
+</html>

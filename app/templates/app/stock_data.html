@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Data | StockVision</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #001414;
+            color: #f2f7f7;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --green: #00e6a0;
+            --bg: #001414;
+            --card: #002321;
+            --border: rgba(0, 230, 160, 0.35);
+            --muted: #a9c5c0;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid var(--border);
+            background: #001414;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #c5d9d5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover,
+        nav ul a.active {
+            color: var(--green);
+        }
+
+        /* PAGE */
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 50px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h1 span {
+            color: var(--green);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* SUMMARY CARDS */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .summary-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .summary-card:hover {
+            border-color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .summary-card p {
+            color: var(--muted);
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: var(--green);
+            font-size: 30px;
+        }
+
+        /* SEARCH */
+        .data-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .data-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .data-top h2 {
+            font-size: 23px;
+        }
+
+        .data-top h2 span {
+            color: var(--green);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 280px;
+            padding: 13px 17px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            outline: none;
+            background: #001414;
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 10px rgba(0, 230, 160, 0.12);
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        thead {
+            background: #00332d;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--green);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid rgba(0, 230, 160, 0.12);
+            color: #d9e8e5;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 230, 160, 0.06);
+        }
+
+        .company {
+            color: white;
+            font-weight: bold;
+        }
+
+        .price {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* STATUS */
+        .status {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .error {
+            color: #ff8c8c;
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            color: #7faaa2;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            color: #799b95;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+            nav {
+                height: auto;
+                padding: 20px 5%;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul a {
+                font-size: 12px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .data-section {
+                padding: 18px;
+            }
+
+            .data-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">Stock<span>Vision</span></div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard/">Dashboard</a></li>
+        <li><a href="/stocks/" class="active">Market Data</a></li>
+        <li><a href="/stock-analysis/">Stock Analysis</a></li>
+        <li><a href="/prediction/">Prediction</a></li>
+    </ul>
+</nav>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- HEADING -->
+    <div class="page-heading">
+        <h1>Market <span>Data</span></h1>
+        <p>Explore stock market information and historical stock prices.</p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary">
+
+        <div class="summary-card">
+            <p>Total Records</p>
+            <h2 id="totalRecords">--</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Companies Available</p>
+            <h2 id="totalCompanies">--</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Data Status</p>
+            <h2 id="dataStatus" style="font-size:22px;">Loading...</h2>
+        </div>
+
+    </div>
+
+    <!-- DATA TABLE -->
+    <div class="data-section">
+
+        <div class="data-top">
+            <h2>Stock <span>Records</span></h2>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search company..."
+                >
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Date</th>
+                        <th>Open</th>
+                        <th>High</th>
+                        <th>Low</th>
+                        <th>Close</th>
+                        <th>Volume</th>
+                    </tr>
+                </thead>
+
+                <tbody id="stockTable">
+                    <tr>
+                        <td colspan="7" class="status">Loading stock data...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <p class="footer-note">
+            Stock prices displayed here are based on the records available
+            in the StockVision database. Data may not represent live market prices.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <span>StockVision</span> | Market Data
+</footer>
+
+<script>
+
+    const stockTable = document.getElementById("stockTable");
+    const searchInput = document.getElementById("searchInput");
+
+    let allStocks = [];
+
+    // LOAD STOCK DATA FROM DJANGO API
+    async function loadStocks() {
+
+        stockTable.innerHTML = `
+            <tr>
+                <td colspan="7" class="status">Loading stock data...</td>
+            </tr>
+        `;
+
+        try {
+
+            const response = await fetch("/api/stocks/");
+
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+
+            const result = await response.json();
+
+            // Supports normal list and paginated API response
+            allStocks = Array.isArray(result) ? result : (result.results || []);
+
+            updateSummary();
+            displayStocks(allStocks);
+
+        } catch (error) {
+
+            document.getElementById("dataStatus").textContent = "Unavailable";
+
+            stockTable.innerHTML = `
+                <tr>
+                    <td colspan="7" class="status error">
+                        Unable to load stock data.
+                        Please check Django server and API.
+                    </td>
+                </tr>
+            `;
+
+            document.getElementById("totalRecords").textContent = "0";
+            document.getElementById("totalCompanies").textContent = "0";
+
+            console.error("Stock API error:", error);
+        }
+    }
+
+    // SUMMARY
+    function updateSummary() {
+
+        const companies = [
+            ...new Set(allStocks.map(stock => stock.company_name))
+        ];
+
+        document.getElementById("totalRecords").textContent =
+            allStocks.length;
+
+        document.getElementById("totalCompanies").textContent =
+            companies.length;
+
+        document.getElementById("dataStatus").textContent =
+            allStocks.length > 0 ? "Connected" : "No Data";
+    }
+
+    // DISPLAY TABLE
+    function displayStocks(stocks) {
+
+        if (!stocks || stocks.length === 0) {
+
+            stockTable.innerHTML = `
+                <tr>
+                    <td colspan="7" class="status">
+                        No stock records found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        stockTable.innerHTML = stocks.map(stock => `
+
+            <tr>
+                <td class="company">
+                    ${stock.company_name ?? "-"}
+                </td>
+
+                <td>
+                    ${stock.date ?? "-"}
+                </td>
+
+                <td>
+                    ${formatNumber(stock.open_price)}
+                </td>
+
+                <td>
+                    ${formatNumber(stock.high_price)}
+                </td>
+
+                <td>
+                    ${formatNumber(stock.low_price)}
+                </td>
+
+                <td class="price">
+                    ${formatNumber(stock.close_price)}
+                </td>
+
+                <td>
+                    ${formatNumber(stock.volume)}
+                </td>
+            </tr>
+
+        `).join("");
+    }
+
+    // NUMBER FORMAT
+    function formatNumber(value) {
+
+        if (value === null || value === undefined || value === "") {
+            return "-";
+        }
+
+        return Number(value).toLocaleString("en-US", {
+            maximumFractionDigits: 2
+        });
+    }
+
+    // SEARCH COMPANY
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        const filteredStocks = allStocks.filter(stock =>
+            (stock.company_name || "").toLowerCase().includes(searchText)
+        );
+
+        displayStocks(filteredStocks);
+    });
+
+    // START
+    loadStocks();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockVision | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #001316;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #002326;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #07534b;
+        }
+
+        .logo {
+            color: #00e6a0;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00e6a0;
+        }
+
+        .container {
+            padding: 45px 7%;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #a9c2c2;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #002326;
+            border: 1px solid #07534b;
+            padding: 27px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00e6a0;
+        }
+
+        .card h3 {
+            color: #a9c2c2;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            color: #00e6a0;
+            font-size: 30px;
+        }
+
+        .section {
+            background: #002326;
+            border: 1px solid #07534b;
+            border-radius: 13px;
+            padding: 27px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            color: #00e6a0;
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #164347;
+        }
+
+        th {
+            color: #00e6a0;
+            font-size: 14px;
+        }
+
+        td {
+            color: #d5e5e5;
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .actions a {
+            background: #00e6a0;
+            color: #001316;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .actions a:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #a9c2c2;
+            border-top: 1px solid #164347;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">StockVision</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/stocks/">Stock Data</a>
+            <a href="/prediction/">Prediction</a>
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome">
+            <h1>Welcome to Dashboard</h1>
+            <p>Monitor your stock market data and predictions.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Stock Records</h3>
+                <h2 id="totalRecords">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Companies</h3>
+                <h2 id="totalCompanies">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Latest Closing Price</h3>
+                <h2 id="latestPrice">₹0</h2>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Recent Stock Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Date</th>
+                        <th>Open</th>
+                        <th>Close</th>
+                        <th>Volume</th>
+                    </tr>
+                </thead>
+
+                <tbody id="stockTable">
+                    <tr>
+                        <td colspan="5">Loading stock data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Quick Access</h2>
+
+            <div class="actions">
+                <a href="/stocks/">View Stock Data</a>
+                <a href="/prediction/">Predict Stock Price</a>
+                <a href="/admin/">Admin Panel</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 StockVision. All Rights Reserved.
+    </footer>
+
+    <script>
+        fetch('/api/stocks/')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('API request failed');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const stocks = Array.isArray(data)
+                ? data
+                : (data.results || []);
+
+            document.getElementById('totalRecords').textContent =
+                stocks.length;
+
+            const companies = [
+                ...new Set(stocks.map(stock => stock.company_name))
+            ];
+
+            document.getElementById('totalCompanies').textContent =
+                companies.length;
+
+            if (stocks.length > 0) {
+                const latest = [...stocks].sort(
+                    (a, b) => new Date(b.date) - new Date(a.date)
+                )[0];
+
+                document.getElementById('latestPrice').textContent =
+                    '₹' + latest.close_price;
+
+                document.getElementById('stockTable').innerHTML =
+                    [...stocks].reverse().slice(0, 5).map(stock => `
+                        <tr>
+                            <td>${stock.company_name}</td>
+                            <td>${stock.date}</td>
+                            <td>${stock.open_price}</td>
+                            <td>${stock.close_price}</td>
+                            <td>${stock.volume}</td>
+                        </tr>
+                    `).join('');
+            } else {
+                document.getElementById('stockTable').innerHTML =
+                    '<tr><td colspan="5">No stock records found.</td></tr>';
+            }
+        })
+        .catch(error => {
+            document.getElementById('stockTable').innerHTML =
+                '<tr><td colspan="5">Unable to load stock data.</td></tr>';
+        });
+    </script>
+
+</body>
+</html>

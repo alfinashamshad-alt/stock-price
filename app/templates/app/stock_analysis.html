@@ -1,0 +1,452 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockVision | Stock Analysis</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #001316;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #001c20;
+    border-bottom: 1px solid #16433d;
+}
+
+.logo {
+    color: #00e6a0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #00e6a0;
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.heading h1 {
+    color: #00e6a0;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #aabdbb;
+    margin-bottom: 30px;
+}
+
+.analysis-box {
+    background: #082326;
+    border: 1px solid #087d60;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.analysis-box h2 {
+    color: #00e6a0;
+    margin-bottom: 20px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #001316;
+    color: white;
+    border: 1px solid #00e6a0;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.card {
+    background: #082326;
+    border: 1px solid #17634f;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #00e6a0;
+    transform: translateY(-5px);
+}
+
+.card p {
+    color: #aabdbb;
+    font-size: 14px;
+}
+
+.card h2 {
+    color: #00e6a0;
+    margin-top: 15px;
+    font-size: 23px;
+}
+
+.chart-container {
+    height: 320px;
+    width: 100%;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.summary {
+    color: #d2e4df;
+    line-height: 1.8;
+}
+
+.status {
+    color: #00e6a0;
+    font-weight: bold;
+}
+
+.error {
+    color: #ff8585;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #809895;
+    border-top: 1px solid #16433d;
+    margin-top: 60px;
+}
+
+@media(max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar a {
+        margin: 7px;
+    }
+}
+
+@media(max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">StockVision</div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/stocks/">Stock Data</a>
+        <a href="/prediction/">Prediction</a>
+        <a href="/admin/">Admin</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Stock Analysis</h1>
+        <p>Analyze stock market data and explore company performance.</p>
+    </div>
+
+    <div class="analysis-box">
+        <h2>Select Company</h2>
+
+        <select id="companySelect">
+            <option value="">Loading companies...</option>
+        </select>
+
+        <p id="error" class="error"></p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Opening Price</p>
+            <h2 id="openPrice">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Closing Price</p>
+            <h2 id="closePrice">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Highest Price</p>
+            <h2 id="highPrice">--</h2>
+        </div>
+
+        <div class="card">
+            <p>Lowest Price</p>
+            <h2 id="lowPrice">--</h2>
+        </div>
+
+    </div>
+
+    <div class="analysis-box">
+        <h2>Stock Price Chart</h2>
+
+        <div class="chart-container">
+            <canvas id="stockChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analysis-box">
+        <h2>Market Analysis</h2>
+
+        <div class="summary">
+            <p>Company: <span id="companyName">--</span></p>
+            <p>Date: <span id="stockDate">--</span></p>
+            <p>Trading Volume: <span id="volume">--</span></p>
+            <p>Price Change: <span id="change">--</span></p>
+            <p>Market Summary: <span id="summary" class="status">Waiting for data</span></p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 StockVision | Stock Price Analysis
+</footer>
+
+<script>
+let allStocks = [];
+
+const select = document.getElementById("companySelect");
+
+function money(value) {
+    return "₹" + Number(value).toFixed(2);
+}
+
+async function loadStocks() {
+    try {
+        const response = await fetch("/api/stocks/");
+
+        if (!response.ok) {
+            throw new Error("Unable to load stock data.");
+        }
+
+        const data = await response.json();
+
+        allStocks = Array.isArray(data) ? data : data.results || [];
+
+        const companies = [...new Set(
+            allStocks.map(stock => stock.company_name)
+        )];
+
+        select.innerHTML = "";
+
+        if (companies.length === 0) {
+            select.innerHTML = "<option>No companies available</option>";
+            return;
+        }
+
+        companies.forEach(company => {
+            const option = document.createElement("option");
+            option.value = company;
+            option.textContent = company;
+            select.appendChild(option);
+        });
+
+        showAnalysis(companies[0]);
+
+    } catch (error) {
+        document.getElementById("error").textContent =
+            error.message + " Please check your API.";
+    }
+}
+
+select.addEventListener("change", function() {
+    showAnalysis(this.value);
+});
+
+function showAnalysis(company) {
+
+    const records = allStocks
+        .filter(stock => stock.company_name === company)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    if (!records.length) return;
+
+    const latest = records[records.length - 1];
+
+    document.getElementById("openPrice").textContent =
+        money(latest.open_price);
+
+    document.getElementById("closePrice").textContent =
+        money(latest.close_price);
+
+    document.getElementById("highPrice").textContent =
+        money(latest.high_price);
+
+    document.getElementById("lowPrice").textContent =
+        money(latest.low_price);
+
+    document.getElementById("companyName").textContent =
+        company;
+
+    document.getElementById("stockDate").textContent =
+        latest.date;
+
+    document.getElementById("volume").textContent =
+        Number(latest.volume).toLocaleString("en-IN");
+
+    const previous = records.length > 1
+        ? records[records.length - 2]
+        : null;
+
+    const change = previous
+        ? Number(latest.close_price) - Number(previous.close_price)
+        : null;
+
+    document.getElementById("change").textContent =
+        change === null ? "Not enough data" :
+        (change >= 0 ? "+" : "") + money(change);
+
+    document.getElementById("summary").textContent =
+        change === null ? "Add more records for comparison." :
+        change > 0 ? "Closing price increased compared with the previous record." :
+        change < 0 ? "Closing price decreased compared with the previous record." :
+        "Closing price remained unchanged.";
+
+    drawChart(records);
+}
+
+function drawChart(records) {
+
+    const canvas = document.getElementById("stockChart");
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.scale(ratio, ratio);
+    ctx.clearRect(0, 0, width, height);
+
+    const prices = records.map(
+        stock => Number(stock.close_price)
+    );
+
+    if (!prices.length) return;
+
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const range = max - min || 1;
+
+    const padding = 35;
+
+    ctx.strokeStyle = "#16433d";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < 5; i++) {
+        const y = padding + i * (height - 2 * padding) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padding, y);
+        ctx.lineTo(width - padding, y);
+        ctx.stroke();
+    }
+
+    ctx.beginPath();
+
+    prices.forEach((price, index) => {
+
+        const x = padding +
+            index * (width - 2 * padding) /
+            Math.max(prices.length - 1, 1);
+
+        const y = height - padding -
+            ((price - min) / range) *
+            (height - 2 * padding);
+
+        if (index === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    });
+
+    ctx.strokeStyle = "#00e6a0";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    prices.forEach((price, index) => {
+
+        const x = padding +
+            index * (width - 2 * padding) /
+            Math.max(prices.length - 1, 1);
+
+        const y = height - padding -
+            ((price - min) / range) *
+            (height - 2 * padding);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#00e6a0";
+        ctx.fill();
+    });
+}
+
+loadStocks();
+
+window.addEventListener("resize", function() {
+    const company = select.value;
+    if (company) showAnalysis(company);
+});
+</script>
+
+</body>
+</html>

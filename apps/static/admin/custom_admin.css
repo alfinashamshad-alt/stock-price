@@ -1,0 +1,100 @@
+
+/* STOCKVISION BLACK + GREEN THEME */
+
+:root {
+    --primary: #00e6a0;
+    --dark: #050b09;
+    --panel: #101a16;
+    --green: #003d2c;
+}
+
+/* Main background */
+body,
+#container {
+    background: var(--dark) !important;
+    color: #ffffff !important;
+}
+
+/* Header */
+#header {
+    background: #001b13 !important;
+    border-bottom: 2px solid var(--primary);
+}
+
+#branding h1,
+#branding h1 a {
+    color: var(--primary) !important;
+    font-weight: bold;
+}
+
+/* Sidebar and content */
+#content,
+.module,
+.results,
+#changelist {
+    background: var(--panel) !important;
+    color: white !important;
+}
+
+/* Section headings */
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--green) !important;
+    color: var(--primary) !important;
+}
+
+/* Links */
+a:link,
+a:visited {
+    color: var(--primary);
+}
+
+a:hover {
+    color: #ffffff !important;
+}
+
+/* Buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: var(--primary) !important;
+    color: #00150e !important;
+    border: none !important;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 9px 16px;
+}
+
+.button:hover,
+input[type="submit"]:hover {
+    background: #75ffca !important;
+}
+
+/* Input fields */
+input,
+select,
+textarea {
+    background: #0b1511 !important;
+    color: white !important;
+    border: 1px solid #087c60 !important;
+    border-radius: 5px;
+}
+
+/* Table */
+#result_list th {
+    background: #003d2c !important;
+    color: var(--primary) !important;
+}
+
+#result_list td {
+    background: #101a16 !important;
+    color: white !important;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: #00281d !important;
+    color: white !important;
+}

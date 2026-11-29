@@ -12,3 +12,11 @@ class StockPrice(models.Model):
 
     def __str__(self):
         return self.company_name
+
+class Feedback(models.Model):
+    rating = models.IntegerField()
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.rating} Stars - {self.created_at}"

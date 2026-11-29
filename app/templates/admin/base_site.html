@@ -1,0 +1,69 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}StockVision Admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">📈 STOCKVISION ADMIN</a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    body, #container {
+        background: #001316 !important;
+        color: #e8f5f2 !important;
+    }
+
+    #header {
+        background: #001f23 !important;
+    }
+
+    #site-name a {
+        color: #00e6a0 !important;
+    }
+
+    #content {
+        background: #001316 !important;
+    }
+
+    .module {
+        background: #082a2c !important;
+        border: 1px solid #087c68 !important;
+    }
+
+    .module h2 {
+        background: #008f72 !important;
+        color: white !important;
+    }
+
+    .module caption {
+        background: #008f72 !important;
+    }
+
+    .breadcrumbs {
+        background: #003b3b !important;
+        color: white !important;
+    }
+
+    a:link, a:visited {
+        color: #00e6a0 !important;
+    }
+
+    .button, input[type=submit], input[type=button] {
+        background: #008f72 !important;
+        color: white !important;
+        border: none !important;
+    }
+
+    .button:hover, input[type=submit]:hover {
+        background: #00b894 !important;
+    }
+
+    #user-tools {
+        color: white !important;
+    }
+</style>
+{% endblock %}

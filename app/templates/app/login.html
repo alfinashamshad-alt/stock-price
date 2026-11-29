@@ -1,168 +1,258 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockVision | Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockVision | Login</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #001316;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+body {
+    min-height: 100vh;
+    background: #001316;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
 
-        .login-box {
-            width: 100%;
-            max-width: 400px;
-            background: #032529;
-            border: 1px solid #17605a;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-        }
+.navbar {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,230,160,0.15);
+}
 
-        .logo {
-            text-align: center;
-            color: #00e6a0;
-            font-size: 27px;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #00e6a0;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #a3bdc3;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
+.navbar a:hover {
+    color: #00e6a0;
+}
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #17605a;
-            border-radius: 8px;
-            background: #001c20;
-            color: white;
-            font-size: 15px;
-        }
+.login-container {
+    width: 100%;
+    max-width: 430px;
+    background: #062326;
+    border: 1px solid rgba(0,230,160,0.25);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,230,160,0.08);
+}
 
-        input:focus {
-            outline: 2px solid #00e6a0;
-        }
+.login-container h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
 
-        .login-btn {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 8px;
-            background: #00e6a0;
-            color: #00251d;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.login-container h1 span {
+    color: #00e6a0;
+}
 
-        .login-btn:hover {
-            background: #70ffcf;
-        }
+.subtitle {
+    text-align: center;
+    color: #a9c3c0;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
 
-        .register-text {
-            text-align: center;
-            margin-top: 22px;
-            color: #a3bdc3;
-            font-size: 14px;
-        }
+.input-group {
+    margin-bottom: 22px;
+}
 
-        a {
-            color: #00e6a0;
-            text-decoration: none;
-        }
+.input-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    color: #d5e7e3;
+}
 
-        a:hover {
-            text-decoration: underline;
-        }
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    background: #001316;
+    border: 1px solid #24504b;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-        }
+.input-group input:focus {
+    border-color: #00e6a0;
+    box-shadow: 0 0 8px rgba(0,230,160,0.2);
+}
 
-        .error {
-            color: #ff8f8f;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-    </style>
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    color: #00e6a0;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #00e6a0;
+    color: #001316;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #00c98c;
+    transform: translateY(-2px);
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #a9c3c0;
+    font-size: 14px;
+}
+
+.register-text a {
+    color: #00e6a0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #a9c3c0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.home-link:hover {
+    color: #00e6a0;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #78918e;
+    font-size: 13px;
+    border-top: 1px solid rgba(0,230,160,0.12);
+}
+
+@media(max-width: 500px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .navbar a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <div class="login-box">
 
-        <div class="logo">↗ StockVision</div>
+<nav class="navbar">
+    <div class="logo">StockVision</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+    </div>
+</nav>
 
-        <h2>Welcome Back!</h2>
+<main class="main">
+
+    <div class="login-container">
+
+        <h1>Welcome <span>Back!</span></h1>
 
         <p class="subtitle">
             Login to your StockVision account
         </p>
 
-        <form method="post">
+        <form method="POST" action="/login/">
             {% csrf_token %}
 
-            {% if form.errors %}
-                <p class="error">
-                    Invalid username or password. Try again.
-                </p>
-            {% endif %}
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
 
-            <label for="id_username">Username</label>
-            <input
-                type="text"
-                name="username"
-                id="id_username"
-                placeholder="Enter your username"
-                required
-            >
+            <div class="input-group">
+                <label for="password">Password</label>
 
-            <label for="id_password">Password</label>
-            <input
-                type="password"
-                name="password"
-                id="id_password"
-                placeholder="Enter your password"
-                required
-            >
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <span class="show-password"
+                          onclick="togglePassword()">
+                        SHOW
+                    </span>
+                </div>
+            </div>
 
             <button type="submit" class="login-btn">
                 Login
             </button>
+
         </form>
 
         <p class="register-text">
@@ -170,10 +260,32 @@
             <a href="/register/">Register</a>
         </p>
 
-        <a href="/" class="back-link">
+        <a href="/" class="home-link">
             ← Back to Home
         </a>
 
     </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 StockVision. All Rights Reserved.
+</footer>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        button.textContent = "SHOW";
+    }
+}
+</script>
+
 </body>
 </html>

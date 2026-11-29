@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockVision | Register</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #001416, #003b37);
+            color: #f5ffff;
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 500px;
+            max-width: 100%;
+            padding: 35px;
+            background: #002a2b;
+            border: 1px solid #00e6a0;
+            border-radius: 18px;
+            box-shadow: 0 0 25px #00e6a044;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 30px;
+        }
+
+        h1 span {
+            color: #00e6a0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5ded8;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #007e68;
+            border-radius: 12px;
+            background: #001416;
+            color: white;
+            outline: none;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #00e6a0;
+            box-shadow: 0 0 5px #00e6a055;
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            color: #c5ded8;
+            font-size: 16px;
+        }
+
+        .show-password input {
+            accent-color: #00e6a0;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .show-password label {
+            display: inline;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 25px;
+            border: 0;
+            border-radius: 30px;
+            background: #00e6a0;
+            color: #001416;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00c98c;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #ff7777;
+            background: #3b1515;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #00e6a0;
+            background: #003b30;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            line-height: 2.2;
+            color: #c5ded8;
+            font-size: 16px;
+        }
+
+        a {
+            color: #00e6a0;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 450px) {
+            .register-box {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h1>Stock<span>Vision</span></h1>
+
+        <p class="subtitle">Create Your Account</p>
+
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Registration Form -->
+        <form method="POST" action="{% url 'register' %}">
+
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Confirm password"
+                required
+            >
+
+            <div class="show-password">
+
+                <input
+                    type="checkbox"
+                    id="showPassword"
+                    onclick="togglePassword()"
+                >
+
+                <label for="showPassword">
+                    Show Password
+                </label>
+
+            </div>
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="links">
+
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+
+            <br>
+
+            <a href="{% url 'home' %}">Back to Home</a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const confirmPassword =
+                document.getElementById("confirm_password");
+
+            const checkbox =
+                document.getElementById("showPassword");
+
+            if (checkbox.checked) {
+
+                password.type = "text";
+                confirmPassword.type = "text";
+
+            } else {
+
+                password.type = "password";
+                confirmPassword.type = "password";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

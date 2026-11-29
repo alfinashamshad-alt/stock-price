@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,17 +8,20 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
     font-family:Arial,sans-serif;
     background:#001416;
     color:#f5ffff;
 }
+
 :root{
     --green:#00e6a0;
     --dark:#001416;
     --panel:#002a2b;
     --border:#007e68;
 }
+
 a{text-decoration:none;color:inherit}
 
 /* NAVBAR */
@@ -35,6 +37,7 @@ nav{
     top:0;
     z-index:10;
 }
+
 .logo{
     display:flex;
     align-items:center;
@@ -42,25 +45,30 @@ nav{
     font-size:30px;
     font-weight:bold;
 }
+
 .logo span{color:var(--green)}
 .logo svg{width:65px;height:55px}
+
 .navlinks{
     display:flex;
     align-items:center;
-    gap:30px;
+    gap:20px;
 }
+
 .navlinks a{
     font-size:15px;
     font-weight:bold;
-    padding:13px 15px;
+    padding:13px 12px;
     border-radius:30px;
     transition:.3s;
 }
+
 .navlinks a:hover,.navlinks .active{
     color:var(--green);
     background:#00e6a022;
     outline:1px solid var(--green);
 }
+
 .login{
     border:1px solid var(--green);
     border-radius:30px;
@@ -80,6 +88,7 @@ nav{
       linear-gradient(100deg,#001416 10%,#002b2a 100%);
     border-bottom:2px solid var(--green);
 }
+
 .hero:before{
     content:"";
     position:absolute;
@@ -88,22 +97,28 @@ nav{
     background-image:radial-gradient(#00e6a0 1px,transparent 1px);
     background-size:18px 18px;
 }
+
 .hero-content{
     width:48%;
     z-index:2;
 }
+
 .hero h1{
     font-size:clamp(48px,6vw,82px);
     line-height:1.05;
     margin-bottom:10px;
 }
+
 .hero h1 span{color:var(--green)}
+
 .tagline{
     font-size:34px;
     font-weight:bold;
     margin:10px 0 15px;
 }
+
 .tagline span{color:var(--green);padding:0 9px}
+
 .hero p{
     font-size:19px;
     line-height:1.5;
@@ -111,6 +126,7 @@ nav{
     max-width:510px;
     margin-bottom:22px;
 }
+
 .btn{
     display:inline-block;
     background:var(--green);
@@ -121,7 +137,11 @@ nav{
     box-shadow:0 0 18px #00e6a055;
     transition:.3s;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #00e6a0}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px #00e6a0;
+}
 
 /* HERO CHART ART */
 .hero-art{
@@ -133,6 +153,7 @@ nav{
     display:flex;
     align-items:center;
 }
+
 .hero-art svg{width:100%;height:100%}
 
 /* FEATURES */
@@ -140,6 +161,7 @@ nav{
     padding:12px 3% 27px;
     background:#001416;
 }
+
 .heading{
     display:flex;
     align-items:center;
@@ -148,6 +170,7 @@ nav{
     font-size:30px;
     margin-bottom:10px;
 }
+
 .heading:before,.heading:after{
     content:"";
     height:4px;
@@ -156,13 +179,16 @@ nav{
     background:var(--green);
     box-shadow:0 0 10px var(--green);
 }
+
 .heading span{color:var(--green)}
+
 .feature-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:28px;
     margin-top:10px;
 }
+
 .feature-card{
     min-height:140px;
     display:flex;
@@ -175,19 +201,37 @@ nav{
     box-shadow:inset 0 0 20px #00e6a020,0 0 10px #00e6a022;
     transition:.3s;
 }
-.feature-card:hover{transform:translateY(-5px);box-shadow:0 0 20px #00e6a055}
+
+.feature-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #00e6a055;
+}
+
 .feature-icon{
     min-width:120px;
     display:flex;
     align-items:center;
     justify-content:center;
 }
+
 .feature-icon svg{width:100px;height:95px}
+
 .feature-text{flex:1}
-.feature-text h3{font-size:20px;margin-bottom:12px}
-.feature-text p{font-size:16px;line-height:1.5;color:#d4e5e2}
+
+.feature-text h3{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.feature-text p{
+    font-size:16px;
+    line-height:1.5;
+    color:#d4e5e2;
+}
+
 .arrow{
-    width:42px;height:42px;
+    width:42px;
+    height:42px;
     border:2px solid var(--green);
     border-radius:50%;
     display:grid;
@@ -196,7 +240,7 @@ nav{
     font-size:25px;
 }
 
-/* ABOUT AND CONTACT */
+/* ABOUT AND FEEDBACK */
 .bottom{
     display:grid;
     grid-template-columns:1fr 1.1fr 1fr;
@@ -205,17 +249,21 @@ nav{
     align-items:center;
     border-top:1px solid #07534b;
 }
-.about-text h2,.contact h2{
+
+.about-text h2,.feedback h2{
     font-size:29px;
     margin-bottom:10px;
 }
+
 .about-text h2 span{color:var(--green)}
+
 .about-text p{
     font-size:16px;
     line-height:1.5;
     color:#d4e5e2;
     margin-bottom:15px;
 }
+
 .outline-btn{
     display:inline-block;
     border:1px solid var(--green);
@@ -224,6 +272,7 @@ nav{
     padding:11px 22px;
     font-weight:bold;
 }
+
 .laptop{
     background:linear-gradient(135deg,#003c39,#001b20);
     border:1px solid var(--green);
@@ -234,19 +283,94 @@ nav{
     align-items:center;
     justify-content:center;
 }
+
 .laptop svg{width:100%;max-height:190px}
-.contact{
+
+/* FEEDBACK CARD */
+.feedback{
     min-height:195px;
-    border:1px solid var(--border);
+    border:1px solid var(--green);
     border-radius:16px;
     padding:17px 20px;
     background:linear-gradient(120deg,#002a2b,#003d36);
-    position:relative;
-    overflow:hidden;
 }
-.contact p{font-size:14px;margin:5px 0 12px}
-.contact .detail{font-size:15px;line-height:1.8}
-.contact .btn{padding:9px 20px;font-size:14px;margin-top:8px}
+
+.feedback h2{
+    color:var(--green);
+}
+
+.feedback p{
+    font-size:14px;
+    margin:5px 0 12px;
+    color:#d4e5e2;
+}
+
+/* STAR RATING */
+.stars{
+    display:flex;
+    gap:8px;
+    margin:10px 0 15px;
+}
+
+.stars button{
+    border:none;
+    background:none;
+    color:#526a64;
+    font-size:30px;
+    cursor:pointer;
+    transition:.2s;
+    padding:0;
+}
+
+.stars button:hover{
+    transform:scale(1.15);
+}
+
+.stars button.active{
+    color:#ffd45c;
+}
+
+/* FEEDBACK TEXTBOX */
+.feedback textarea{
+    width:100%;
+    min-height:65px;
+    resize:vertical;
+    padding:10px;
+    border:1px solid #007e68;
+    border-radius:9px;
+    background:#001b1d;
+    color:white;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    outline:none;
+    margin-bottom:12px;
+}
+
+.feedback textarea:focus{
+    border-color:#00e6a0;
+    box-shadow:0 0 8px #00e6a033;
+}
+
+.feedback textarea::placeholder{
+    color:#9dbab2;
+}
+
+/* SUBMIT BUTTON */
+.feedback .btn{
+    padding:10px 22px;
+    font-size:14px;
+    border:none;
+    cursor:pointer;
+}
+
+/* THANK YOU MESSAGE */
+.thank-message{
+    display:none;
+    color:#00e6a0;
+    font-weight:bold;
+    margin-top:12px;
+    font-size:14px;
+}
 
 /* FOOTER */
 footer{
@@ -258,22 +382,39 @@ footer{
     gap:15px;
     background:#000e10;
 }
+
 footer p{font-size:15px;text-align:center}
 footer p span{color:var(--green)}
+
 .social{display:flex;gap:15px}
+
 .social a{
     color:var(--green);
     font-size:20px;
     font-weight:bold;
     background:#00342f;
     border-radius:50%;
-    width:35px;height:35px;
-    display:grid;place-items:center;
+    width:35px;
+    height:35px;
+    display:grid;
+    place-items:center;
 }
 
+/* RESPONSIVE */
 @media(max-width:950px){
-    nav{height:auto;padding:15px;flex-wrap:wrap;gap:15px}
-    .navlinks{gap:8px;flex-wrap:wrap;justify-content:center}
+    nav{
+        height:auto;
+        padding:15px;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .navlinks{
+        gap:8px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
     .navlinks a{font-size:13px;padding:9px}
     .hero-art{opacity:.35;width:75%}
     .hero-content{width:75%}
@@ -281,6 +422,7 @@ footer p span{color:var(--green)}
     .bottom{grid-template-columns:1fr 1fr}
     .about-text{grid-column:1/-1}
 }
+
 @media(max-width:600px){
     .hero{min-height:390px}
     .hero-content{width:100%}
@@ -307,6 +449,7 @@ footer p span{color:var(--green)}
             <rect x="42" y="27" width="10" height="28" fill="#00e6a0"/>
             <rect x="59" y="18" width="10" height="37" fill="#00e6a0"/>
         </svg>
+
         <div>Stock<span>Vision</span></div>
     </a>
 
@@ -314,36 +457,48 @@ footer p span{color:var(--green)}
         <a href="/" class="active">⌂ Home</a>
         <a href="/dashboard/">▦ Dashboard</a>
         <a href="/stocks/">▥ Stock Data</a>
+        <a href="/stock-analysis/">Stock Analysis</a>
         <a href="/prediction/">↗ Prediction</a>
         <a href="#about">ⓘ About</a>
-        <a href="#contact">✉ Contact</a>
+        <a href="#feedback">✉ Feedback</a>
     </div>
 
-    <a href="/admin/" class="login">♟ Login</a>
+    <a href="/login/" class="login">♟ Login</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+
     <div class="hero-content">
         <h1>Stock<span>Vision</span></h1>
-        <div class="tagline">Analyze <span>•</span> Predict <span>•</span> Invest</div>
+
+        <div class="tagline">
+            Analyze <span>•</span> Predict <span>•</span> Invest
+        </div>
+
         <p>
             Your smart companion for stock market insights,
             powered by data and machine learning.
         </p>
+
         <a href="/dashboard/" class="btn">Explore Dashboard →</a>
     </div>
 
     <div class="hero-art">
         <svg viewBox="0 0 850 350" preserveAspectRatio="xMidYMid slice">
+
             <defs>
                 <linearGradient id="rise" x1="0" y1="1" x2="1" y2="0">
                     <stop stop-color="#00a879"/>
                     <stop offset="1" stop-color="#00ffd0"/>
                 </linearGradient>
+
                 <filter id="glow">
                     <feGaussianBlur stdDeviation="7" result="blur"/>
-                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
                 </filter>
             </defs>
 
@@ -352,23 +507,33 @@ footer p span{color:var(--green)}
                 <path d="M100 0V350 M200 0V350 M300 0V350 M400 0V350 M500 0V350 M600 0V350 M700 0V350"/>
             </g>
 
-            <!-- World map dots -->
+            <!-- WORLD MAP DOTS -->
             <g fill="#00c99b" opacity=".22">
-                <circle cx="200" cy="70" r="3"/><circle cx="220" cy="60" r="3"/>
-                <circle cx="240" cy="70" r="3"/><circle cx="260" cy="55" r="3"/>
-                <circle cx="280" cy="80" r="3"/><circle cx="300" cy="65" r="3"/>
-                <circle cx="320" cy="85" r="3"/><circle cx="350" cy="55" r="3"/>
-                <circle cx="370" cy="75" r="3"/><circle cx="390" cy="60" r="3"/>
-                <circle cx="410" cy="80" r="3"/><circle cx="430" cy="65" r="3"/>
-                <circle cx="450" cy="90" r="3"/><circle cx="470" cy="70" r="3"/>
-                <circle cx="490" cy="85" r="3"/><circle cx="510" cy="65" r="3"/>
-                <circle cx="530" cy="80" r="3"/><circle cx="550" cy="60" r="3"/>
+                <circle cx="200" cy="70" r="3"/>
+                <circle cx="220" cy="60" r="3"/>
+                <circle cx="240" cy="70" r="3"/>
+                <circle cx="260" cy="55" r="3"/>
+                <circle cx="280" cy="80" r="3"/>
+                <circle cx="300" cy="65" r="3"/>
+                <circle cx="320" cy="85" r="3"/>
+                <circle cx="350" cy="55" r="3"/>
+                <circle cx="370" cy="75" r="3"/>
+                <circle cx="390" cy="60" r="3"/>
+                <circle cx="410" cy="80" r="3"/>
+                <circle cx="430" cy="65" r="3"/>
+                <circle cx="450" cy="90" r="3"/>
+                <circle cx="470" cy="70" r="3"/>
+                <circle cx="490" cy="85" r="3"/>
+                <circle cx="510" cy="65" r="3"/>
+                <circle cx="530" cy="80" r="3"/>
+                <circle cx="550" cy="60" r="3"/>
             </g>
 
-            <!-- Stock candlesticks -->
+            <!-- STOCK CANDLESTICKS -->
             <g>
                 <g stroke="#00e6a0" fill="#00e6a0">
                     <path d="M80 190V245 M95 170V230 M130 150V215 M165 160V220 M200 125V190 M240 115V180 M280 100V165 M320 85V150 M360 70V135 M400 65V125 M440 45V115 M480 35V105"/>
+
                     <rect x="75" y="205" width="10" height="25"/>
                     <rect x="90" y="185" width="10" height="28"/>
                     <rect x="125" y="170" width="10" height="25"/>
@@ -379,6 +544,7 @@ footer p span{color:var(--green)}
                     <rect x="355" y="85" width="10" height="28"/>
                     <rect x="435" y="65" width="10" height="28"/>
                 </g>
+
                 <g stroke="#ff5b65" fill="#ff5b65">
                     <path d="M110 175V235 M150 145V205 M220 110V170 M300 90V150 M380 65V120 M460 30V100"/>
                     <rect x="105" y="190" width="10" height="22"/>
@@ -390,32 +556,37 @@ footer p span{color:var(--green)}
                 </g>
             </g>
 
-            <!-- Rising arrow -->
+            <!-- RISING ARROW -->
             <path d="M25 290 C180 285 260 245 360 225 S550 165 670 85"
                   stroke="url(#rise)" stroke-width="12" fill="none"
                   stroke-linecap="round" filter="url(#glow)"/>
-            <path d="M640 75L700 45L685 110Z" fill="#00e6a0" filter="url(#glow)"/>
 
-            <!-- Coins -->
+            <path d="M640 75L700 45L685 110Z"
+                  fill="#00e6a0" filter="url(#glow)"/>
+
+            <!-- COINS -->
             <g stroke="#00e6a0" stroke-width="3" filter="url(#glow)">
                 <g fill="#006e58">
                     <ellipse cx="480" cy="295" rx="38" ry="12"/>
-                    <path d="M442 270V295Q480 320 518 295V270" />
+                    <path d="M442 270V295Q480 320 518 295V270"/>
                     <ellipse cx="480" cy="270" rx="38" ry="12" fill="#00b98b"/>
+
                     <ellipse cx="550" cy="280" rx="38" ry="12"/>
                     <path d="M512 255V280Q550 305 588 280V255"/>
                     <ellipse cx="550" cy="255" rx="38" ry="12" fill="#00b98b"/>
+
                     <ellipse cx="625" cy="260" rx="38" ry="12"/>
                     <path d="M587 235V260Q625 285 663 260V235"/>
                     <ellipse cx="625" cy="235" rx="38" ry="12" fill="#00b98b"/>
                 </g>
             </g>
 
-            <!-- Buildings -->
+            <!-- BUILDINGS -->
             <g fill="#063c3a" stroke="#00a982" stroke-width="2">
                 <path d="M690 300V130L745 95L800 130V300Z"/>
                 <path d="M745 95V300 M690 160H800 M690 200H800 M690 240H800"/>
             </g>
+
             <g fill="#00e6a0" opacity=".8">
                 <rect x="705" y="145" width="10" height="20"/>
                 <rect x="730" y="145" width="10" height="20"/>
@@ -426,96 +597,131 @@ footer p span{color:var(--green)}
                 <rect x="755" y="185" width="10" height="20"/>
                 <rect x="780" y="185" width="10" height="20"/>
             </g>
+
         </svg>
     </div>
 </section>
 
 <!-- FEATURES -->
 <section class="features" id="features">
+
     <h2 class="heading">Our Feat<span>ures</span></h2>
 
     <div class="feature-grid">
 
-        <a href="/stocks/" class="feature-card">
+        <!-- STOCK ANALYSIS -->
+        <a href="/stock-analysis/" class="feature-card">
+
             <div class="feature-icon">
                 <svg viewBox="0 0 110 100" fill="none">
-                    <rect x="8" y="12" width="92" height="68" rx="7" stroke="#00e6a0" stroke-width="6"/>
-                    <path d="M20 65L40 48L54 55L80 25" stroke="#00e6a0" stroke-width="4"/>
-                    <path d="M69 25H80V36" stroke="#00e6a0" stroke-width="4"/>
-                    <path d="M24 68V58H33V68 M43 68V49H52V68 M62 68V42H71V68 M81 68V34H90V68" fill="#00e6a0"/>
-                    <path d="M40 88H70 M55 80V88" stroke="#00e6a0" stroke-width="5"/>
+                    <rect x="8" y="12" width="92" height="68" rx="7"
+                          stroke="#00e6a0" stroke-width="6"/>
+                    <path d="M20 65L40 48L54 55L80 25"
+                          stroke="#00e6a0" stroke-width="4"/>
+                    <path d="M69 25H80V36"
+                          stroke="#00e6a0" stroke-width="4"/>
+                    <path d="M24 68V58H33V68 M43 68V49H52V68 M62 68V42H71V68 M81 68V34H90V68"
+                          fill="#00e6a0"/>
+                    <path d="M40 88H70 M55 80V88"
+                          stroke="#00e6a0" stroke-width="5"/>
                 </svg>
             </div>
+
             <div class="feature-text">
                 <h3>Stock Analysis</h3>
                 <p>Get detailed insights<br>on stock performance.</p>
             </div>
+
             <div class="arrow">➜</div>
         </a>
 
+        <!-- MARKET DATA -->
         <a href="/stocks/" class="feature-card">
+
             <div class="feature-icon">
                 <svg viewBox="0 0 110 100">
                     <ellipse cx="55" cy="20" rx="35" ry="13" fill="#00e6a0"/>
                     <path d="M20 20V70Q55 95 90 70V20" fill="#008c70"/>
                     <ellipse cx="55" cy="70" rx="35" ry="13" fill="#00c995"/>
-                    <path d="M20 45Q55 68 90 45" stroke="#00e6a0" stroke-width="5" fill="none"/>
+                    <path d="M20 45Q55 68 90 45"
+                          stroke="#00e6a0" stroke-width="5" fill="none"/>
                     <ellipse cx="55" cy="20" rx="35" ry="13" fill="#00dba0"/>
                     <ellipse cx="55" cy="20" rx="10" ry="4" fill="#005b49"/>
                 </svg>
             </div>
+
             <div class="feature-text">
                 <h3>Market Data</h3>
                 <p>Explore live and<br>historical stock data.</p>
             </div>
+
             <div class="arrow">➜</div>
         </a>
 
+        <!-- PRICE PREDICTION -->
         <a href="/prediction/" class="feature-card">
+
             <div class="feature-icon">
                 <svg viewBox="0 0 110 100" fill="none">
-                    <rect x="25" y="20" width="60" height="60" rx="10" stroke="#00e6a0" stroke-width="6"/>
+                    <rect x="25" y="20" width="60" height="60" rx="10"
+                          stroke="#00e6a0" stroke-width="6"/>
+
                     <g stroke="#00e6a0" stroke-width="5">
                         <path d="M40 5V20 M55 5V20 M70 5V20 M40 80V95 M55 80V95 M70 80V95"/>
                         <path d="M10 35H25 M10 50H25 M10 65H25 M85 35H100 M85 50H100 M85 65H100"/>
                     </g>
-                    <text x="55" y="60" text-anchor="middle" fill="#00e6a0" font-size="29" font-weight="bold">AI</text>
+
+                    <text x="55" y="60" text-anchor="middle"
+                          fill="#00e6a0" font-size="29" font-weight="bold">AI</text>
                 </svg>
             </div>
+
             <div class="feature-text">
                 <h3>Price Prediction</h3>
                 <p>Leverage AI to predict<br>future stock prices.</p>
             </div>
+
             <div class="arrow">➜</div>
         </a>
 
     </div>
 </section>
 
-<!-- ABOUT / LAPTOP / CONTACT -->
+<!-- ABOUT / LAPTOP / FEEDBACK -->
 <section class="bottom" id="about">
 
+    <!-- ABOUT -->
     <div class="about-text">
+
         <h2>About <span>StockVision</span></h2>
+
         <p>
             StockVision is a powerful web application that helps you
             analyze stock market trends, view stock data, and predict
             future prices using machine learning.
         </p>
+
         <a href="/dashboard/" class="outline-btn">Learn More →</a>
     </div>
 
+    <!-- LAPTOP ILLUSTRATION -->
     <div class="laptop">
+
         <svg viewBox="0 0 500 220">
+
             <rect x="85" y="15" width="330" height="175" rx="12"
                   fill="#001316" stroke="#00e6a0" stroke-width="5"/>
+
             <rect x="100" y="30" width="300" height="145" fill="#002b30"/>
+
             <g stroke="#07534b">
                 <path d="M110 65H390 M110 100H390 M110 135H390"/>
                 <path d="M160 40V165 M220 40V165 M280 40V165 M340 40V165"/>
             </g>
+
             <path d="M115 140L155 120L195 130L235 85L275 100L315 60L355 75L385 45"
                   fill="none" stroke="#00e6a0" stroke-width="5"/>
+
             <g fill="#00e6a0">
                 <rect x="120" y="150" width="10" height="15"/>
                 <rect x="145" y="140" width="10" height="25"/>
@@ -528,35 +734,123 @@ footer p span{color:var(--green)}
                 <rect x="320" y="115" width="10" height="50"/>
                 <rect x="345" y="100" width="10" height="65"/>
             </g>
-            <path d="M65 192H435L465 207H35Z" fill="#007e68" stroke="#00e6a0" stroke-width="2"/>
+
+            <path d="M65 192H435L465 207H35Z"
+                  fill="#007e68" stroke="#00e6a0" stroke-width="2"/>
+
             <path d="M220 195H280" stroke="#00e6a0" stroke-width="3"/>
         </svg>
+
     </div>
 
-    <div class="contact" id="contact">
-        <h2>Contact Us</h2>
-        <p>Have any questions? We'd love to hear from you!</p>
-        <div class="detail">
-            ✉ support@stockvision.com<br>
-            ♦ Kerala, India<br>
-            ☎ +91 98765 43210
+    
+<!-- FEEDBACK SECTION -->
+<div class="feedback" id="feedback">
+
+    <h2>Feedback</h2>
+        <p>How was your experience with StockVision?</p>
+
+        <!-- STAR RATING -->
+        <div class="stars" id="starRating">
+
+            <button type="button" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" data-rating="5" aria-label="5 stars">★</button>
+
         </div>
-        <a href="mailto:support@stockvision.com" class="btn">Get in Touch →</a>
+
+        <!-- FEEDBACK TEXT -->
+        <textarea id="feedbackText"
+                  placeholder="Write your feedback here..."></textarea>
+
+        <!-- SUBMIT -->
+        <button type="button" class="btn" id="submitFeedback">
+            Submit Feedback →
+        </button>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thank-message" id="thankMessage">
+            Thank you for your feedback! 💚
+        </div>
+
     </div>
 
 </section>
 
 <!-- FOOTER -->
 <footer>
+
     <div></div>
+
     <p>© 2026 <span>StockVision.</span> All Rights Reserved.</p>
+
     <div class="social">
         <a href="#">▶</a>
         <a href="#">●</a>
         <a href="#">in</a>
         <a href="#">➤</a>
     </div>
+
 </footer>
+
+<!-- FEEDBACK JAVASCRIPT -->
+<script>
+
+let selectedRating = 0;
+
+const starButtons = document.querySelectorAll("#starRating button");
+const submitButton = document.getElementById("submitFeedback");
+const feedbackText = document.getElementById("feedbackText");
+const thankMessage = document.getElementById("thankMessage");
+
+/* STAR SELECTION */
+starButtons.forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        selectedRating = Number(this.dataset.rating);
+
+        starButtons.forEach(star => {
+            star.classList.remove("active");
+        });
+
+        starButtons.forEach(star => {
+
+            if(Number(star.dataset.rating) <= selectedRating){
+                star.classList.add("active");
+            }
+
+        });
+
+    });
+
+});
+
+/* SUBMIT FEEDBACK */
+submitButton.addEventListener("click", function(){
+
+    if(selectedRating === 0){
+
+        alert("Please select a star rating first!");
+        return;
+
+    }
+
+    thankMessage.style.display = "block";
+
+    feedbackText.value = "";
+
+    selectedRating = 0;
+
+    starButtons.forEach(star => {
+        star.classList.remove("active");
+    });
+
+});
+
+</script>
 
 </body>
 </html>
