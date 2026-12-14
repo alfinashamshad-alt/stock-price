@@ -156,17 +156,42 @@
             color: #00e6a0;
         }
 
-        .logout-top {
+        /* Logout Button */
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
             background: #ff7777;
             color: #001416;
-            text-decoration: none;
+            border: none;
             padding: 11px 20px;
             border-radius: 25px;
             font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        .logout-top:hover {
+        .logout-button:hover {
             background: #ff5555;
+        }
+
+        .sidebar-logout {
+            margin-top: 35px;
+            width: 100%;
+            text-align: left;
+            padding: 14px;
+            border-radius: 8px;
+            background: transparent;
+            color: #ff7777;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .sidebar-logout:hover {
+            background: #005447;
         }
 
         footer {
@@ -188,8 +213,14 @@
                 font-size: 13px;
             }
 
-            .sidebar .logout {
+            .sidebar .logout-form {
+                display: inline-block;
+            }
+
+            .sidebar-logout {
+                width: auto;
                 margin-top: 0;
+                padding: 9px;
             }
 
             .main {
@@ -219,9 +250,13 @@
         <a href="/prediction/">Predictions</a>
         <a href="/admin/">Admin</a>
 
-        <a href="{% url 'logout' %}" class="logout">
-            Logout
-        </a>
+        <!-- Sidebar Logout -->
+        <form method="POST" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="sidebar-logout">
+                Logout
+            </button>
+        </form>
 
     </aside>
 
@@ -231,12 +266,18 @@
 
             <div>
                 <h1>Dashboard</h1>
-                <p class="welcome">Welcome to StockVision!</p>
+                <p class="welcome">
+                    Welcome, {{ request.user.username }}!
+                </p>
             </div>
 
-            <a href="{% url 'logout' %}" class="logout-top">
-                Logout
-            </a>
+            <!-- Topbar Logout -->
+            <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
 
         </div>
 
@@ -382,6 +423,7 @@
         function createChart(stocks) {
 
             const labels = stocks.map(stock => stock.date);
+
             const prices = stocks.map(stock =>
                 Number(stock.close_price)
             );

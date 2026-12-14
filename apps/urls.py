@@ -1,3 +1,4 @@
+
 from django.urls import path
 from . import views
 
@@ -15,6 +16,13 @@ urlpatterns = [
         'prediction/',
         views.prediction_page,
         name='prediction'
+    ),
+
+    # Random Forest ML Prediction API
+    path(
+        'ml-prediction/',
+        views.ml_prediction,
+        name='ml_prediction'
     ),
 
     # Feedback Submit

@@ -1,6 +1,5 @@
 
 import json
-from datetime import timedelta
 
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login as auth_login
@@ -9,24 +8,49 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.http import JsonResponse
 
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.authentication import SessionAuthentication
 
 from .models import StockPrice, Feedback
 from .serializers import StockPriceSerializer
-from .model import StockPredictionModel
+
+from .ml_predictor import train_and_predict, get_stock_data
 
 
-# Home Page
+# =====================================
+# HOME PAGE
+# =====================================
+
+@never_cache
+@login_required(login_url='login')
 def home(request):
     return render(request, 'app/home.html')
 
 
-# Register Page
+# =====================================
+# ABOUT PAGE
+# =====================================
+
+@never_cache
+@login_required(login_url='login')
+def about(request):
+    return render(request, 'app/about.html')
+
+
+# =====================================
+# REGISTER PAGE
+# =====================================
+
+@never_cache
 def register(request):
 
     if request.user.is_authenticated:
-        return redirect('dashboard')
+        return redirect('home')
 
     if request.method == "POST":
 
@@ -47,36 +71,73 @@ def register(request):
             messages.error(request, "Password must contain at least 8 characters.")
             return redirect('register')
 
-        if User.objects.filter(username=username).exists():
+        if User.objects.filter(username__iexact=username).exists():
             messages.error(request, "Username already exists!")
             return redirect('register')
 
-        if User.objects.filter(email=email).exists():
+        if User.objects.filter(email__iexact=email).exists():
             messages.error(request, "Email already exists!")
             return redirect('register')
 
-        User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
-        )
+        try:
 
-        messages.success(request, "Account created successfully! Please login.")
-        return redirect('login')
+            new_user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password
+            )
+
+            auth_login(
+                request,
+                new_user,
+                backend='django.contrib.auth.backends.ModelBackend'
+            )
+
+            messages.success(
+                request,
+                "Welcome to StockVision! Your account was created successfully."
+            )
+
+            return redirect('home')
+
+        except Exception:
+
+            messages.error(
+                request,
+                "Registration failed. Please try again."
+            )
+
+            return redirect('register')
 
     return render(request, 'app/register.html')
 
 
-# Login Page
+# =====================================
+# LOGIN PAGE
+# =====================================
+
+@never_cache
 def login_view(request):
 
     if request.user.is_authenticated:
-        return redirect('dashboard')
+        return redirect('home')
+
+    next_url = request.POST.get('next') or request.GET.get('next', '')
 
     if request.method == "POST":
 
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
+
+        if not username or not password:
+
+            messages.error(request, "Please enter username and password.")
+
+            return render(
+                request,
+                'app/login.html',
+                {'next': next_url}
+            )
 
         user = authenticate(
             request,
@@ -91,37 +152,66 @@ def login_view(request):
             if user.is_staff:
                 return redirect('/admin/')
 
-            return redirect('dashboard')
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure()
+            ):
+                return redirect(next_url)
+
+            return redirect('home')
 
         messages.error(request, "Invalid username or password!")
 
-    return render(request, 'app/login.html')
+    return render(
+        request,
+        'app/login.html',
+        {'next': next_url}
+    )
 
 
-# Dashboard Page
+# =====================================
+# DASHBOARD PAGE
+# =====================================
+
+@never_cache
 @login_required(login_url='login')
 def dashboard(request):
     return render(request, 'app/dashboard.html')
 
 
-# Stock Data Page
+# =====================================
+# STOCK DATA PAGE
+# =====================================
+
+@never_cache
 @login_required(login_url='login')
 def stock_data_page(request):
     return render(request, 'app/stock_data.html')
 
 
-# Stock Analysis Page
+# =====================================
+# STOCK ANALYSIS PAGE
+# =====================================
+
+@never_cache
 @login_required(login_url='login')
 def stock_analysis_page(request):
     return render(request, 'app/stock_analysis.html')
 
 
-# Stock Prediction Page
+# =====================================
+# STOCK PREDICTION PAGE
+# RANDOM FOREST + PARQUET DATASET
+# =====================================
+
+@never_cache
 @login_required(login_url='login')
 def prediction_page(request):
 
     result = None
     error = None
+
     current_price = None
     prediction_days = None
 
@@ -129,121 +219,172 @@ def prediction_page(request):
     volume_data = []
     prediction_data = []
 
-    companies = list(
-        StockPrice.objects.values_list(
-            'company_name',
-            flat=True
-        ).distinct()
-    )
+    ml_metrics = None
 
+    # COMPANY LIST
+    companies = [
+        'Apple',
+        'Microsoft',
+        'Google',
+        'Amazon',
+        'Tesla',
+        'Nvidia',
+        'Meta'
+    ]
+
+    # SELECT COMPANY
     if request.method == "POST":
-        company = request.POST.get("company", "").strip()
-    else:
-        company = companies[0] if companies else ""
 
+        company = request.POST.get(
+            "company",
+            ""
+        ).strip()
+
+    else:
+
+        company = companies[0]
+
+    # LOAD HISTORICAL PARQUET DATA
     if company:
 
-        stocks = StockPrice.objects.filter(
-            company_name__iexact=company
-        ).order_by('date')
+        try:
 
-        stock_records = list(stocks)
+            dates, ohlcv, ticker = get_stock_data(company)
 
-        for stock in stock_records:
+            # OHLCV:
+            # 0 = OPEN
+            # 1 = HIGH
+            # 2 = LOW
+            # 3 = CLOSE
+            # 4 = VOLUME
 
-            open_price = float(stock.open_price)
-            high_price = float(stock.high_price)
-            low_price = float(stock.low_price)
-            close_price = float(stock.close_price)
+            for i in range(len(dates)):
 
-            date_label = stock.date.strftime("%Y-%m-%d")
+                open_price = float(ohlcv[i][0])
+                high_price = float(ohlcv[i][1])
+                low_price = float(ohlcv[i][2])
+                close_price = float(ohlcv[i][3])
+                volume = float(ohlcv[i][4])
 
-            candlestick_data.append({
-                "time": date_label,
-                "open": open_price,
-                "high": high_price,
-                "low": low_price,
-                "close": close_price
-            })
+                date_label = dates[i].strftime("%Y-%m-%d")
 
-            volume_data.append({
-                "time": date_label,
-                "value": float(stock.volume or 0),
-                "color": (
+                # CANDLE COLOR
+                candle_color = (
                     "#00e6a0"
                     if close_price >= open_price
-                    else "#ff4d88"
+                    else "#ff5252"
                 )
-            })
 
-        if request.method == "POST":
+                # CANDLESTICK DATA
+                candlestick_data.append({
+
+                    "time": date_label,
+                    "open": open_price,
+                    "high": high_price,
+                    "low": low_price,
+                    "close": close_price,
+                    "color": candle_color
+
+                })
+
+                # VOLUME DATA
+                volume_data.append({
+
+                    "time": date_label,
+                    "value": volume,
+                    "color": candle_color
+
+                })
+
+        except Exception as e:
+
+            error = "Dataset loading failed: " + str(e)
+
+        # RANDOM FOREST PREDICTION
+        if request.method == "POST" and not error:
 
             try:
 
-                if not company:
-                    raise ValueError("Please select a company.")
-
-                day = int(request.POST.get("day", "7"))
-
-                if day < 1 or day > 30:
-                    raise ValueError(
-                        "Please select a prediction period between 1 and 30 days."
-                    )
-
-                if len(stock_records) < 2:
-                    raise ValueError(
-                        "At least 2 stock records are required for prediction."
-                    )
-
-                prices = [
-                    float(stock.close_price)
-                    for stock in stock_records
-                ]
-
-                current_price = prices[-1]
-                prediction_days = day
-
-                prediction_model = StockPredictionModel()
-                prediction_model.train(prices)
-
-                last_date = stock_records[-1].date
-
-                prediction_data.append({
-                    "time": last_date.strftime("%Y-%m-%d"),
-                    "value": current_price
-                })
-
-                for future_day in range(1, day + 1):
-
-                    future_price = prediction_model.predict(
-                        len(prices) - 1 + future_day
-                    )
-
-                    future_date = last_date + timedelta(
-                        days=future_day
-                    )
-
-                    prediction_data.append({
-                        "time": future_date.strftime("%Y-%m-%d"),
-                        "value": round(float(future_price), 2)
-                    })
-
-                result = prediction_data[-1]["value"]
-
-            except (ValueError, TypeError) as e:
-                error = str(e)
-
-            except Exception:
-                error = (
-                    "Prediction failed. Please check your stock data and try again."
+                day = int(
+                    request.POST.get("day", "1")
                 )
 
+                if day not in [1, 7, 15, 30]:
+
+                    raise ValueError(
+                        "Please select 1, 7, 15 or 30 days."
+                    )
+
+                # TRAIN AND PREDICT
+                ml_result = train_and_predict(
+                    company,
+                    prediction_days=day
+                )
+
+                current_price = float(
+                    ml_result["last_close"]
+                )
+
+                result = float(
+                    ml_result["predicted_price"]
+                )
+
+                prediction_days = day
+
+                # BLUE PREDICTION LINE START
+                prediction_data.append({
+
+                    "time": ml_result["last_date"],
+                    "value": current_price
+
+                })
+
+                # FUTURE PREDICTION VALUES
+                for item in ml_result["predictions"]:
+
+                    prediction_data.append({
+
+                        "time": item["date"],
+                        "value": float(item["price"])
+
+                    })
+
+                # MODEL EVALUATION
+                ml_metrics = {
+
+                    "algorithm": ml_result["algorithm"],
+                    "mae": ml_result["mae"],
+                    "rmse": ml_result["rmse"],
+                    "training_records": ml_result["training_records"],
+                    "testing_records": ml_result["testing_records"],
+                    "total_records": ml_result["total_records"],
+                    "ticker": ml_result["ticker"]
+
+                }
+
+            except (ValueError, TypeError, KeyError) as e:
+
+                error = str(e)
+
+            except Exception as e:
+
+                error = (
+                    "Machine Learning prediction failed: "
+                    + str(e)
+                )
+
+    # CHART CHECK
     has_chart_data = len(candlestick_data) > 0
 
+    # RENDER PAGE
     return render(
+
         request,
+
         'app/prediction.html',
+
         {
+
             'companies': companies,
             'result': result,
             'error': error,
@@ -254,11 +395,67 @@ def prediction_page(request):
             'volume_data': json.dumps(volume_data),
             'prediction_data': json.dumps(prediction_data),
             'has_chart_data': has_chart_data,
+            'ml_metrics': ml_metrics,
+
         }
     )
 
 
-# Logout
+# =====================================
+# ML PREDICTION API
+# =====================================
+
+@never_cache
+@login_required(login_url='login')
+def ml_prediction(request):
+
+    if request.method != "GET":
+
+        return JsonResponse(
+            {"error": "GET method required"},
+            status=405
+        )
+
+    company = request.GET.get(
+        "company",
+        ""
+    ).strip()
+
+    if not company:
+
+        return JsonResponse(
+            {"error": "Please enter a company name."},
+            status=400
+        )
+
+    try:
+
+        result = train_and_predict(company)
+
+        return JsonResponse({
+
+            "success": True,
+            "result": result
+
+        })
+
+    except Exception as e:
+
+        return JsonResponse({
+
+            "success": False,
+            "error": str(e)
+
+        }, status=400)
+
+
+# =====================================
+# LOGOUT
+# =====================================
+
+@require_POST
+@login_required(login_url='login')
+@never_cache
 def logout_view(request):
 
     auth_logout(request)
@@ -268,37 +465,61 @@ def logout_view(request):
         "You have logged out successfully."
     )
 
-    return redirect('home')
+    return redirect('login')
 
 
-# Stock Price API
+# =====================================
+# STOCK PRICE API
+# =====================================
+
 class StockPriceListAPIView(generics.ListCreateAPIView):
 
     queryset = StockPrice.objects.all()
+
     serializer_class = StockPriceSerializer
 
+    authentication_classes = [SessionAuthentication]
 
-# Feedback Submit
+    permission_classes = [IsAuthenticated]
+
+
+# =====================================
+# FEEDBACK SUBMIT
+# =====================================
+
 @require_POST
+@login_required(login_url='login')
 def feedback_submit(request):
 
     rating = request.POST.get('rating')
-    feedback_message = request.POST.get('message', '').strip()
+
+    feedback_message = request.POST.get(
+        'message',
+        ''
+    ).strip()
 
     if not rating:
-        messages.error(request, "Please select a rating.")
-        return redirect('/')
+
+        messages.error(
+            request,
+            "Please select a rating."
+        )
+
+        return redirect('home')
 
     try:
 
         rating = int(rating)
 
         if rating < 1 or rating > 5:
+
             raise ValueError
 
         Feedback.objects.create(
+
             rating=rating,
             message=feedback_message
+
         )
 
         messages.success(
@@ -307,6 +528,10 @@ def feedback_submit(request):
         )
 
     except (ValueError, TypeError):
-        messages.error(request, "Invalid rating.")
 
-    return redirect('/')
+        messages.error(
+            request,
+            "Invalid rating."
+        )
+
+    return redirect('home')
